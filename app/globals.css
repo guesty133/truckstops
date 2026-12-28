@@ -27,3 +27,24 @@ body {
 body {
   margin: 0;
 }
+
+
+@keyframes fuel-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.fuel-ticker-track {
+  animation: fuel-ticker-scroll 45s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fuel-ticker-track {
+    animation: none;
+  }
+}

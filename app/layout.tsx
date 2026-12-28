@@ -12,6 +12,7 @@ import {
 
 import "./globals.css";
 import "maplibre-gl/dist/maplibre-gl.css";
+import FuelPriceTicker from "@/components/fuel-prices/FuelPriceTicker";
 
 export const metadata: Metadata = {
   title: {
@@ -92,7 +93,9 @@ export default function RootLayout({
             </nav>
           </div>
         </header>
-
+      
+        {/* Fuel price ticker */}
+        <FuelPriceTicker />
         {/* Main content */}
         <main id="main-content" className="min-h-[75vh]">
           {children}
