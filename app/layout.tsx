@@ -7,6 +7,7 @@ import {
   Route,
   Search,
   ArrowRight,
+  House,Ruler
 } from "lucide-react";
 
 import "./globals.css";
@@ -62,6 +63,7 @@ export default function RootLayout({
                 href="/"
                 className="flex items-center gap-2 text-slate-700 transition hover:text-blue-700"
               >
+                <House className="h-4 w-4" />
                 Home
               </Link>
 
@@ -79,6 +81,13 @@ export default function RootLayout({
               >
                 <Route className="h-4 w-4" />
                 Corridors
+              </Link>
+              <Link
+                href="/distance-calculator"
+                className="flex items-center gap-2 text-slate-700 transition hover:text-blue-700"
+              >
+                <Ruler className="h-4 w-4" />
+                Calculate Distance
               </Link>
             </nav>
           </div>

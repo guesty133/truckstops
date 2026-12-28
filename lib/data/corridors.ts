@@ -1,18 +1,26 @@
 import { supabase } from "@/lib/supabase/client";
 
+const corridorFields = `
+  id,
+  name,
+  slug,
+  road_number,
+  description,
+  origin,
+  destination,
+  display_order,
+  distance_km,
+  route_summary,
+  key_towns,
+  highlights,
+  image_url,
+  image_alt
+`;
+
 export async function getCorridors() {
   const { data, error } = await supabase
     .from("corridors")
-    .select(`
-      id,
-      name,
-      slug,
-      road_number,
-      description,
-      origin,
-      destination,
-      display_order
-    `)
+    .select(corridorFields)
     .eq("status", "active")
     .order("display_order", { ascending: true });
 
@@ -27,16 +35,7 @@ export async function getCorridors() {
 export async function getCorridorBySlug(slug: string) {
   const { data, error } = await supabase
     .from("corridors")
-    .select(`
-      id,
-      name,
-      slug,
-      road_number,
-      description,
-      origin,
-      destination,
-      display_order
-    `)
+    .select(corridorFields)
     .eq("slug", slug)
     .eq("status", "active")
     .maybeSingle();
